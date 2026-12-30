@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Jetsharks — Campaign Record</title>
+<style>
+:root{
+  color-scheme: light;
+  --stone:#3c4348;
+  --stone-light:#6b7579;
+  --ink:#23292d;
+  --parchment:#f6f3ec;
+  --card:#fffdf9;
+  --gold:#b08422;
+  --gold-soft:#f0e3c2;
+  --sea:#2e5c6e;
+  --sea-soft:#dce9ee;
+  --rust:#8c4a32;
+  --rust-soft:#f2e0d9;
+  --line:#ddd6c8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--parchment);
+  color:var(--ink);
+  font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  line-height:1.55;
+}
+header{
+  background:var(--stone);
+  color:#f4f1ea;
+  padding:28px 20px 22px;
+  border-bottom:4px solid var(--gold);
+}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header h1{margin:0 0 4px;font-size:clamp(26px,5vw,38px);letter-spacing:.5px}
+header .sub{color:#c3cace;font-size:15px;margin:0}
+.badge{
+  display:inline-block;background:var(--gold);color:#2a2008;
+  font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+  padding:3px 9px;border-radius:3px;font-family:system-ui,sans-serif;
+  font-weight:700;margin-bottom:10px;
+}
+nav{
+  position:sticky;top:0;z-index:20;background:#fffdf9ee;
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+  padding:10px 0;
+}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+nav a{
+  font-family:system-ui,sans-serif;font-size:13px;text-decoration:none;
+  color:var(--stone);padding:5px 10px;border-radius:4px;border:1px solid transparent;
+}
+nav a:hover{background:var(--gold-soft);border-color:var(--gold)}
+#search{
+  margin-left:auto;font-family:system-ui,sans-serif;font-size:13px;
+  padding:6px 10px;border:1px solid var(--line);border-radius:4px;
+  background:#fff;min-width:170px;
+}
+main{padding:26px 0 70px}
+section{margin-bottom:40px;scroll-margin-top:60px}
+h2{
+  font-size:13px;text-transform:uppercase;letter-spacing:2px;
+  font-family:system-ui,sans-serif;color:var(--stone-light);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 16px;
+}
+.standing{
+  background:var(--card);border:1px solid var(--line);
+  border-left:4px solid var(--sea);border-radius:5px;padding:18px 20px;
+}
+.standing p{margin:0 0 11px}
+.standing p:last-child{margin:0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(248px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:5px;
+  padding:13px 15px;
+}
+.card h3{margin:0 0 3px;font-size:16px}
+.card .role{
+  font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.6px;
+  text-transform:uppercase;color:var(--stone-light);margin:0 0 7px;
+}
+.card p{margin:0;font-size:14px}
+.tag{
+  display:inline-block;font-family:system-ui,sans-serif;font-size:10px;
+  letter-spacing:.8px;text-transform:uppercase;padding:2px 7px;border-radius:3px;
+  margin-bottom:7px;font-weight:600;
+}
+.t-ally{background:var(--sea-soft);color:var(--sea)}
+.t-unclear{background:var(--gold-soft);color:#7a5a12}
+.t-foe{background:var(--rust-soft);color:var(--rust)}
+.t-party{background:#e3e7e4;color:#3d5241}
+.pc .role{color:var(--gold)}
+ul.plain{margin:0;padding-left:19px}
+ul.plain li{margin-bottom:7px;font-size:14px}
+ul.plain li:last-child{margin:0}
+.log{border-left:2px solid var(--line);padding-left:18px;margin-left:5px}
+.entry{position:relative;margin-bottom:17px}
+.entry::before{
+  content:"";position:absolute;left:-24px;top:7px;width:9px;height:9px;
+  border-radius:50%;background:var(--gold);border:2px solid var(--parchment);
+}
+.entry h4{
+  margin:0 0 2px;font-size:14px;font-family:system-ui,sans-serif;
+  letter-spacing:.4px;color:var(--stone);
+}
+.entry p{margin:0;font-size:14px;color:#4a5257}
+.q{
+  background:var(--card);border:1px solid var(--line);border-radius:5px;
+  padding:14px 16px 14px 18px;border-left:4px solid var(--gold);
+}
+.q ul{margin:0;padding-left:18px}
+.q li{margin-bottom:8px;font-size:14px}
+.q li:last-child{margin:0}
+footer{
+  border-top:1px solid var(--line);padding:18px 0 40px;
+  font-family:system-ui,sans-serif;font-size:12px;color:var(--stone-light);
+}
+.hidden{display:none!important}
+.noresult{
+  font-family:system-ui,sans-serif;font-size:14px;color:var(--stone-light);
+  padding:14px;text-align:center;
+}
+@media (max-width:620px){
+  nav .wrap{gap:4px}
+  #search{margin-left:0;width:100%;order:-1;margin-bottom:6px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="badge">Bocario &middot; Player Record</span>
+    <h1>The Jetsharks</h1>
+    <p class="sub">What the party knows, as of the cave above Stonefield.</p>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <a href="#standing">Standing</a>
+    <a href="#party">The Party</a>
+    <a href="#people">People</a>
+    <a href="#powers">Powers</a>
+    <a href="#places">Places</a>
+    <a href="#questions">Open Questions</a>
+    <a href="#log">Log</a>
+    <input id="search" type="search" placeholder="Search names, places…" aria-label="Search the record">
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="standing">
+  <h2>Where things stand</h2>
+  <div class="standing">
+    <p>The stone that was throwing monsters at <strong>Stonefield</strong> is destroyed — Confederate granite, cut with a Draconic rune reading <strong>AIM HERE</strong>, paired with an invisible eye that had been watching the whole time. Five doppelgangers wearing the party's own faces came for them the moment they noticed it, and died on that plateau.</p>
+    <p>Beneath the hill was a hole, and beneath the hole a cave that nearly broke the party apart — dread, hallucinations of their own parents, and friends turning on each other in the dark. Merric put a name to it: one of the <strong>Great Old Ones</strong>, asleep, and what they walked into was only its dreaming. They backed out and sealed the hole behind them.</p>
+    <p>Then they came home to the cave at Stonefield and found <strong>Black Tul</strong> waiting — except it wasn't him. Nymeria smelled it. The real Tul is dead in a ditch on the hill they had just come down. The thing wearing his face is in their hands, and before it shut its mind it gave up four things: a picture of the castle at the heart of Bocario, a leadership split between three Confederate cities, around a dozen more faces like its own, and the only one the party recognised — <strong>Senator Valandor Swiftwind</strong>.</p>
+  </div>
+</section>
+
+<section id="party">
+  <h2>The Party</h2>
+  <div class="grid">
+    <div class="card pc"><h3>Keegan Woods</h3><p class="role">Goblin &middot; Barbarian (Giant) / Monk</p><p>Champion of the Festival tournament. Won a year's salary and a fortified border tower in the Dark Forest — christened <em>Jetsharktopia</em> — along with a duty to defend the land it stands on.</p></div>
+    <div class="card pc"><h3>Merric Copperthorn</h3><p class="role">Forest Gnome &middot; Rogue (Mastermind) / Warlock</p><p>The party's contact with the Hidden Vigil, and the reason they have one. Speaks mind to mind, and keeps the quieter secrets.</p></div>
+    <div class="card pc"><h3>Hex Luthor</h3><p class="role">Tiefling &middot; Warlock (Hexblade) / Sorcerer</p><p>The blade and the voice. Carries the Detect Magic that found the scrying eye on the plateau.</p></div>
+    <div class="card pc"><h3>Nymeria</h3><p class="role">Wood Elf &middot; Druid (Circle of the Shepherd)</p><p>Keeps everyone upright. Sketched the conjuration sigil before the stone was destroyed — the only surviving record of it. Currently cultivating a cutting from a very suspicious bramble.</p></div>
+    <div class="card pc"><h3>Borin Ironsmith</h3><p class="role">Hill Dwarf &middot; Artificer (Battle Smith)</p><p>Recognised Vos sigil-work in the Linghoe mine and again on the plateau. Travels with <strong>Ramsay</strong>, his steel defender.</p></div>
+  </div>
+</section>
+
+<section id="people">
+  <h2>People</h2>
+  <div class="grid">
+
+    <div class="card"><span class="tag t-ally">Ally</span><h3>Maximillian Ashcroft</h3><p class="role">Gnome &middot; Senator, grain merchant</p><p>Warden of the Hidden Vigil in the Upper Commons, operating out of the Undertavern. Wants a civilian militia that could hold the city if the Phalanx ever chose not to. Sent the party to Linghoe when the Senate would not.</p></div>
+
+    <div class="card"><span class="tag t-ally">Ally</span><h3>Isolde Underleaf</h3><p class="role">Halfling &middot; Vigil agent</p><p>Met the party in Fidd and took Senator Valandor into hiding. Supplied the near-perfect forged signet ring, and a token good for one favour from the Vigil.</p></div>
+
+    <div class="card"><span class="tag t-ally">Ally</span><h3>Long-Eye Hansell</h3><p class="role">Goliath &middot; Slinger</p><p>Won the archery contest and spent the winnings hiring the Jetsharks to save his village. Named for a sling he can shoot like a longbow.</p></div>
+
+    <div class="card"><span class="tag t-ally">Ally</span><h3>Nessa Blueeye</h3><p class="role">Goliath &middot; Chief of Stonefield</p><p>Seven foot eight, both eyes milky, twenty-two runes tattooed around the left. Wants an audience in the capital to renegotiate what Bocario's protection is actually worth.</p></div>
+
+    <div class="card"><span class="tag t-ally">Ally</span><h3>Erevan Windrider</h3><p class="role">High Elf &middot; Captain of the Happy Frog</p><p>Carried the party home from Fidd. Green eyepatch over an eye that works perfectly well.</p></div>
+
+    <div class="card"><span class="tag t-ally">Ally</span><h3>Gruk Zarn</h3><p class="role">Goblin &middot; Barkeep</p><p>Runs the bar at the Undertavern. Raised by Ashcroft since childhood and entirely content about it.</p></div>
+
+    <div class="card"><span class="tag t-ally">Ally</span><h3>Thelgus Lodick</h3><p class="role">Human &middot; Village elder, Linghoe</p><p>Mentioned a surprise audit of the mine by men who spoke with an accent he did not recognise — later placed as Oakveil, in the Confederacy.</p></div>
+
+    <div class="card"><span class="tag t-foe">Dead</span><h3>Black Tul</h3><p class="role">Goliath &middot; Stonefield</p><p>A giant even among goliaths, missing an ear. Went uphill alone ahead of the party and was killed for his face. His body lies in a leaf-covered ditch on the hill above the village. The clan has not been told.</p></div>
+
+    <div class="card"><span class="tag t-foe">Captured</span><h3>The thing wearing Tul</h3><p class="role">Doppelganger &middot; Confederate agent</p><p>Walked back into the cave in a dead man's skin and almost got away with it. Scent gave it away, Suggestion dropped it, and Keegan put it on the ground. It gave up four images before it slammed its mind shut.</p></div>
+
+    <div class="card"><span class="tag t-unclear">Unclear</span><h3>Lt. Selwyn Blackthorn</h3><p class="role">Human &middot; Officer of the Keepers</p><p>Gave the party their first mission: kill a thief, recover a ring. The thief was a senator. Blackthorn accepted the forgery without blinking and told them to forget shapeshifters had ever been mentioned.</p></div>
+
+    <div class="card"><span class="tag t-unclear">Parted ways</span><h3>Odin Irontrapper</h3><p class="role">Human &middot; Former Jetshark</p><p>Fought alongside the party once. No longer travels with them.</p></div>
+
+    <div class="card"><span class="tag t-unclear">Pending</span><h3>Lord Tybolt Lionheart</h3><p class="role">Human &middot; Senator, owner of Linghoe</p><p>Owns the Linghoe mines. Keegan requested an audience as his tournament boon; a date has been sent, but the meeting has not happened yet.</p></div>
+
+    <div class="card"><span class="tag t-ally">Ally</span><h3>Tharion Swiftwind</h3><p class="role">High Elf &middot; Head of House Swiftwind</p><p>Valandor's father. Rewarded the party with an enchanted belt for returning the ring — while the thing wearing his son's face stood in the same room.</p></div>
+
+    <div class="card"><span class="tag t-ally">In hiding</span><h3>Valandor Swiftwind</h3><p class="role">High Elf &middot; Senator</p><p>The real one. Fleeing for his life when the Jetsharks caught him, because something had already taken his seat. Now in Vigil hands, somewhere beyond the city.</p></div>
+
+    <div class="card"><span class="tag t-foe">Impostor</span><h3>"Valandor Swiftwind"</h3><p class="role">Shapeshifter &middot; Sitting senator</p><p>Occupies Valandor's seat, his house, and his father's dinner table. The first confirmed replacement — and the reason to assume there are others.</p></div>
+
+    <div class="card"><span class="tag t-foe">Hostile</span><h3>The "auditors"</h3><p class="role">Two men &middot; Oakveil accents</p><p>Turned up at Linghoe unannounced, asking only how much iron had left the mine. Oakveil is a Confederate city. Nobody sent them on Bocario's behalf.</p></div>
+
+  </div>
+</section>
+
+<section id="powers">
+  <h2>Powers &amp; Factions</h2>
+  <div class="grid">
+    <div class="card"><h3>Bocario</h3><p class="role">The city-state</p><p>Independent, martial, and surrounded. Ruled by the <strong>Castellan Elect</strong>, chosen every four years on Shieldmeet, alongside a Senate of five hundred veteran officers. Amaunator is the national god; Helm keeps a harder, more militant following among soldiers.</p></div>
+
+    <div class="card"><h3>The Vos Confederacy</h3><p class="role">The rival</p><p>A coalition of merchant cities — Oakvein and Sarnhold among them — vastly larger than Bocario and determined to absorb it. Wars, embargoes and negotiation have all failed. Something subtler is being tried now.</p></div>
+
+    <div class="card"><h3>The Hidden Vigil</h3><p class="role">Unsanctioned</p><p>Citizens of every station, funded by discreet aristocrats, hunting foreign agents inside Bocario. Not a government body, and not fond of being asked who answers to whom.</p></div>
+
+    <div class="card"><h3>The Armed Forces</h3><p class="role">Four branches</p><p>The <strong>Mist Fleet</strong> is the navy and the pride of the city. The <strong>Phalanx</strong> is the army. The <strong>Underguard</strong> fights below ground and gets no credit for it. The <strong>Keepers</strong> are the military police, and write everything down.</p></div>
+  </div>
+</section>
+
+<section id="places">
+  <h2>Places</h2>
+  <div class="grid">
+    <div class="card"><h3>Dawnhold</h3><p class="role">Bocario &middot; The castle</p><p>Seat of the Castellan Elect and house of the Senate, behind a wall and two rivers. Everyone outside it calls it <em>The Counting House</em>, for the beads the senators count their votes with.</p></div>
+    <div class="card"><h3>The Undertavern</h3><p class="role">Upper Commons &middot; Vigil hideout</p><p>A lived-in cistern with a warded fighting pit, a bar, three merchants and Ashcroft's enormous meeting table.</p></div>
+    <div class="card"><h3>Stone Sentry</h3><p class="role">Island fort</p><p>The military academy and the high command. Where the first mission was handed out, and where none of this started by accident.</p></div>
+    <div class="card"><h3>Fort Turbulent</h3><p class="role">Bocario &middot; Midriver</p><p>Built on rock in the middle of the Turbulent Run, with drawbridges either side and houses on the spans.</p></div>
+    <div class="card"><h3>Linghoe</h3><p class="role">Mining village</p><p>Iron, and not much else. Miners were disappearing underground until the Jetsharks cleared out what was down there.</p></div>
+    <div class="card"><h3>Stonefield</h3><p class="role">Mountain village &middot; in ruins</p><p>A goliath clan in the range east of Wood Fort. Levelled by gorillons and chuuls while its people sheltered in a cave.</p></div>
+    <div class="card"><h3>Fidd &amp; Wolfsden</h3><p class="role">River towns</p><p>Wolfsden sells timber and boat rides. Fidd has too many taverns and not enough guards — and a Vigil cell waiting at the ferry.</p></div>
+    <div class="card"><h3>Jetsharktopia</h3><p class="role">Dark Forest &middot; Keegan's tower</p><p>The tournament prize. A fortified border tower two days north-east of Linghoe, in a state nobody has described as "good". Unvisited.</p></div>
+    <div class="card"><h3>The cave below the hole</h3><p class="role">Above Stonefield &middot; sealed</p><p>Two hundred feet wide, fifty to the ceiling, water running through it. An hour in, the dread starts and the dead come to talk to you. Merric says what sleeps further down is older than gods and should be left that way. Mould Earth closed the entrance behind them.</p></div>
+  </div>
+</section>
+
+<section id="questions">
+  <h2>Open Questions</h2>
+  <div class="q">
+    <ul>
+      <li>A dozen faces, and only one of them known. Who are the rest, and which of them are nobles?</li>
+      <li>Why did it think of <em>the castle</em> when asked about the plan?</li>
+      <li>Three Confederate cities share the leadership. Oakveil and Sarnhold are two. Which is the third?</li>
+      <li>What do you do with a captured doppelganger — and who in Bocario can be trusted to hold it?</li>
+      <li>Who tells Stonefield that Tul is dead, and that they sheltered the thing that killed him?</li>
+      <li>How many more teleport stones are already in the ground?</li>
+      <li>Will the Senate give Nessa Blueeye a hearing — and if it won't, what does Stonefield do next?</li>
+      <li>What was the Vigil really buying with that forged ring?</li>
+      <li>Does anything down that hole stay asleep forever?</li>
+    </ul>
+  </div>
+</section>
+
+<section id="log">
+  <h2>The Story So Far</h2>
+  <div class="log">
+    <div class="entry"><h4>Sessions 1–2 &middot; The thief who wasn't</h4><p>Summoned to Stone Sentry and told to kill a thief and recover Senator Valandor Swiftwind's signet ring. Ran him down in the Whispering Forest — and found the thief <em>was</em> Valandor, fleeing a doppelganger that had already taken his place.</p></div>
+    <div class="entry"><h4>Sessions 3–4 &middot; A very good forgery</h4><p>Handed Valandor to the Hidden Vigil in Fidd, took a counterfeit ring and a favour owed, and sailed home on the Happy Frog to lie to a Keeper officer's face. It worked. House Swiftwind thanked them with an enchanted belt.</p></div>
+    <div class="entry"><h4>Session 5 &middot; Naming themselves</h4><p>Declined to rob an armoury for the Vigil and demanded a meeting instead. Met Ashcroft beneath the Upper Commons, took the name <strong>Jetsharks</strong>, and agreed to look in on a mining village the Senate had ignored for a tenday.</p></div>
+    <div class="entry"><h4>Sessions 6–8 &middot; Something in the mine</h4><p>Killed the stone things in the Linghoe mine and found Vos sigils cut into them. Learned of "auditors" who cared only about iron tonnage and spoke like men from Oakveil.</p></div>
+    <div class="entry"><h4>Sessions 8–10 &middot; The Festival of the Everbound</h4><p>Three days of tournament. Keegan took the swordplay, the party took the five-man melee, and the prizes included a border tower nobody has seen yet. An old friend watched the whole thing from the crowd.</p></div>
+    <div class="entry"><h4>Sessions 11–12 &middot; Stonefield</h4><p>Up into the mountains with Hansell. Held the cave and kept every villager alive. Lost the village doing it.</p></div>
+    <div class="entry"><h4>Session 13 &middot; The plateau</h4><p>Followed the tracks uphill through country where nothing living remained. Found the stone, the watching eye, and five strangers wearing their faces.</p></div>
+    <div class="entry"><h4>Session 14 &middot; What sleeps, and what lies</h4><p>Went down the hole and nearly came apart in the dark — dread, dead parents talking, friends turning on each other. Merric named what was beneath them and they left it sleeping. Came back to the cave and found Black Tul waiting with the wrong smell.</p></div>
+  </div>
+</section>
+
+<p class="noresult hidden" id="noresult">Nothing in the record matches that.</p>
+
+</main>
+
+<footer class="wrap">
+  Kept by the DM &middot; updated after each session. If something here is wrong, it is wrong because your characters believe it.
+</footer>
+
+<script>
+(function(){
+  var input = document.getElementById('search');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card, .entry'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section'));
+  var noresult = document.getElementById('noresult');
+
+  function apply(){
+    var q = input.value.trim().toLowerCase();
+    if(!q){
+      cards.forEach(function(c){ c.classList.remove('hidden'); });
+      sections.forEach(function(s){ s.classList.remove('hidden'); });
+      noresult.classList.add('hidden');
+      return;
+    }
+    var anyVisible = false;
+    cards.forEach(function(c){
+      var hit = c.textContent.toLowerCase().indexOf(q) !== -1;
+      c.classList.toggle('hidden', !hit);
+      if(hit) anyVisible = true;
+    });
+    sections.forEach(function(s){
+      var inner = s.querySelectorAll('.card, .entry');
+      if(inner.length === 0){
+        var selfHit = s.textContent.toLowerCase().indexOf(q) !== -1;
+        s.classList.toggle('hidden', !selfHit);
+        if(selfHit) anyVisible = true;
+        return;
+      }
+      var visible = s.querySelectorAll('.card:not(.hidden), .entry:not(.hidden)').length;
+      s.classList.toggle('hidden', visible === 0);
+    });
+    noresult.classList.toggle('hidden', anyVisible);
+  }
+
+  input.addEventListener('input', apply);
+
+  try{
+    var saved = localStorage.getItem('jetsharks-filter');
+    if(saved){ input.value = saved; apply(); }
+    input.addEventListener('input', function(){
+      try{ localStorage.setItem('jetsharks-filter', input.value); }catch(e){}
+    });
+  }catch(e){}
+})();
+</script>
+
+</body>
+</html>
